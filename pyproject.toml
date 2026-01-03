@@ -1,9 +1,7 @@
 [project]
-name = "ollama-tutorial"
+name = "ollama-example"
 version = "0.1.0"
-description = "Add your description here"
+description = "Simple ollama example"
 readme = "README.md"
 requires-python = ">=3.13.5, <3.14"
-dependencies = [
-    "ollama>=0.6.1",
-]
+dependencies = ["ollama>=0.6.1"]
