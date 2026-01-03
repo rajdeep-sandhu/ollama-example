@@ -3,7 +3,7 @@ from typing import Generator
 import ollama
 
 
-def print_response(model: str, messages: list[dict], stream: bool = True) -> None:
+def print_chat_response(model: str, messages: list[dict], stream: bool = True) -> None:
     # Get a model response
     print(f"Awaiting response from {model}...")
 
@@ -35,7 +35,7 @@ def main() -> None:
         },
     ]
 
-    print_response(model=model, messages=messages, stream=True)
+    print_chat_response(model=model, messages=messages, stream=True)
 
     return None
 
