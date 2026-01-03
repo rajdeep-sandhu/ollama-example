@@ -4,7 +4,10 @@ import ollama
 
 
 def print_chat_response(model: str, messages: list[dict], stream: bool = True) -> None:
-    # Get a model response
+    """
+    Print a model response using ollama.chat()
+    """
+
     print(f"Awaiting response from {model}...")
 
     response: ollama.ChatResponse | Generator = ollama.chat(
