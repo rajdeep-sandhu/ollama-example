@@ -1,0 +1,44 @@
+from typing import Generator
+
+import ollama
+
+
+def print_response(model: str, messages: list[dict], stream: bool = True) -> None:
+    # Get a model response
+    print(f"Awaiting response from {model}...")
+
+    response: ollama.ChatResponse | Generator = ollama.chat(
+        model=model, messages=messages, stream=stream
+    )
+
+    if stream:
+        for chunk in response:
+            print(chunk["message"]["content"], end="", flush=True)
+    else:
+        print(response["message"]["content"])
+
+    return None
+
+
+def main() -> None:
+    # Define the model and messages
+    model: str = "gpt-oss:120b-cloud"
+
+    messages: list[dict] = [
+        {
+            "role": "system",
+            "content": "You are a helpful assistant.",
+        },
+        {
+            "role": "user",
+            "content": "Write 500 words on Pomeranians.",
+        },
+    ]
+
+    print_response(model=model, messages=messages, stream=True)
+
+    return None
+
+
+if __name__ == "__main__":
+    main()
