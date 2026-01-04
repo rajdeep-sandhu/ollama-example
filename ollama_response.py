@@ -38,6 +38,8 @@ def print_client_response(
 
 
 def main() -> None:
+    HOST = "https://ollama.com"
+    
     # Define the model and messages
     model: str = "gpt-oss:120b-cloud"
 
