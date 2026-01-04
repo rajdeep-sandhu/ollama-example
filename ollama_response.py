@@ -1,6 +1,31 @@
 from typing import Generator
 
+import dotenv
 import ollama
+
+
+def load_api_key() -> str | None:
+    """
+    Load API key from .env file
+
+    :return: API key or None if not found
+    :rtype: str
+    """
+
+    try:
+        env_file = dotenv.find_dotenv(
+            filename=".env", raise_error_if_not_found=True, usecwd=True,
+        )
+
+        OLLAMA_API_KEY = dotenv.get_key(
+            dotenv_path=env_file, key_to_get="OLLAMA_API_KEY"
+        )
+
+        return OLLAMA_API_KEY
+
+    except (FileNotFoundError, IOError) as err:
+        print(f"Warning: .env file not found. Functions dependent upon the cloud API will not be available.")
+        return None
 
 
 def print_chat_response(model: str, messages: list[dict], stream: bool = True) -> None:
@@ -38,8 +63,9 @@ def print_client_response(
 
 
 def main() -> None:
-    HOST = "https://ollama.com"
-    
+    HOST: str = "https://ollama.com"
+    OLLAMA_API_KEY: str | None = load_api_key()
+
     # Define the model and messages
     model: str = "gpt-oss:120b-cloud"
 
