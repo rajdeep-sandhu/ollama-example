@@ -23,6 +23,20 @@ def print_chat_response(model: str, messages: list[dict], stream: bool = True) -
     return None
 
 
+def print_client_response(
+    model: str, messages: list[dict], stream: bool = True
+) -> None:
+    """
+    Print a model response using ollama.Client()
+    """
+
+    client: ollama.Client = ollama.Client()
+
+    print(f"Using Client(). Awaiting response from {model}...")
+    for chunk in client.chat(model=model, messages=messages, stream=stream):
+        print(chunk["message"]["content"], end="", flush=True)
+
+
 def main() -> None:
     # Define the model and messages
     model: str = "gpt-oss:120b-cloud"
@@ -39,6 +53,8 @@ def main() -> None:
     ]
 
     print_chat_response(model=model, messages=messages, stream=True)
+    print()
+    print_client_response(model=model, messages=messages, stream=True)
 
     return None
 
